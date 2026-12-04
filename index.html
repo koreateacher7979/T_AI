@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 교원 AI·디지털 직무연수 7차시 실습 시나리오 웹대시보드</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Noto Sans KR', sans-serif; }
+    .placeholder-tag {
+      display: inline-block;
+      padding: 0.05rem 0.4rem;
+      margin: 0 0.1rem;
+      border-radius: 0.45rem;
+      background-color: rgba(124, 58, 237, 0.14);
+      color: #6d28d9;
+      font-weight: 700;
+    }
+    .dark .placeholder-tag {
+      background-color: rgba(167, 139, 250, 0.22);
+      color: #ddd6fe;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- 최상단 개발자 배너 및 헤더 -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="bg-gradient-to-r from-violet-700 via-indigo-700 to-sky-700 text-white px-4 py-1.5 text-xs sm:text-sm font-bold flex flex-wrap items-center justify-between gap-2">
+      <span>✨ 개발자:가치있는 미래교육 연구소 대표 김병찬</span>
+      <span class="opacity-90">2026년 교원 AI·디지털 맞춤형 수업역량강화 직무연수(초급과정)</span>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          📋 7차시 실습 시나리오 &amp; 샘플자료 웹대시보드
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          총 7차시 (350분) · 25개 세부 실습 단계 · 차시별 샘플자료 Docs/DOCX/PDF 바로가기
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- 실습 타이머 -->
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 text-xs sm:text-sm font-bold">
+          <span>⏱️</span>
+          <span id="timer-display" class="tabular-nums">10:00</span>
+          <button onclick="toggleTimer()" id="timer-btn" class="px-2 py-0.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs">시작</button>
+          <button onclick="resetTimer()" class="px-2 py-0.5 rounded-lg bg-amber-200/80 dark:bg-amber-900 hover:bg-amber-300 text-amber-900 dark:text-amber-100 text-xs">초기화</button>
+        </div>
+
+        <a href="https://docs.google.com/spreadsheets/d/1HAQLPc1r_T2kSKvydZMs3afOmiMdcSTvK8UumkwmqWA/edit" target="_blank" rel="noopener noreferrer"
+           class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition">
+          📊 구글시트 열기
+        </a>
+        <a href="https://drive.google.com/drive/folders/1xtcr83TLW7NRwz_EnqVkKWsVK-SoLO-K" target="_blank" rel="noopener noreferrer"
+           class="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold transition">
+          📁 샘플자료 폴더
+        </a>
+        <a href="https://koreateacher7979.github.io/AIclass_6time/" target="_blank" rel="noopener noreferrer"
+           class="px-3 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs sm:text-sm font-bold transition">
+          📘 원문 교재
+        </a>
+        <button onclick="toggleTheme()" id="theme-btn"
+                class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs sm:text-sm font-bold transition">
+          🌙 다크모드
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+    <!-- 상단 KPI 요약 & 전체 진행률 -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <div class="text-xs font-bold text-slate-400">전체 차시</div>
+        <div class="text-2xl font-extrabold text-violet-600 dark:text-violet-400 mt-1">7차시 (350분)</div>
+        <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">09:00 ~ 16:50 (차시당 50분)</div>
+      </div>
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <div class="text-xs font-bold text-slate-400">세부 실습 단계</div>
+        <div class="text-2xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1">총 25단계</div>
+        <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">도입·실습·오류점검·정리</div>
+      </div>
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <div class="text-xs font-bold text-slate-400">차시별 샘플자료</div>
+        <div class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">7종 완비</div>
+        <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Docs 열기 · DOCX · PDF 다운로드</div>
+      </div>
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-400">
+          <span>실습 진행률</span>
+          <span id="progress-text" class="text-sky-600 dark:text-sky-400">0 / 25 (0%)</span>
+        </div>
+        <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mt-3">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-violet-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <button onclick="resetProgress()" class="mt-2 text-[11px] text-slate-400 hover:text-rose-500 underline">진행 체크 초기화</button>
+      </div>
+    </section>
+
+    <!-- 차시 선택 탭 네비게이션 -->
+    <nav class="flex flex-wrap gap-2 bg-white dark:bg-slate-900 p-2.5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm" id="tab-nav"></nav>
+
+    <!-- 메인 콘텐츠 렌더링 영역 -->
+    <section id="main-view"></section>
+  </main>
+
+  <!-- 복사 토스트 -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-bold shadow-lg opacity-0 translate-y-4 pointer-events-none transition-all duration-200">
+    ✅ 클립보드에 복사되었습니다!
+  </div>
+
+  <script>
+    const SESSIONS = [
+      {
+        id: '1',
+        label: '1교시',
+        time: '09:00~09:50',
+        title: 'AI로 달라지는 수업',
+        summary: '최신 AI 사례 시연 · 멀티모달 4종 체험 · 내 교과 수업 과제 선정',
+        tools: 'Google Gemini · Chrome · NotebookLM · Drive',
+        output: '내 교과 수업 과제 확정',
+        color: 'from-violet-600 to-indigo-600',
+        docId: '1P8wCKBnf6jyTlPMF3DSVeXFHasYbdkHEJQt43BYr6nY',
+        docTitle: '1교시_실습_샘플자료_멀티모달체험',
+        steps: [
+          {
+            no: 1,
+            stage: '환경 점검 및 도입',
+            minutes: 10,
+            scenario: '크롬 브라우저에서 개인 구글 계정 로그인 후 필수 3대 사이트(Google Gemini, 제미나이 노트북, Google Drive)를 새 탭으로 미리 열어두고 연수 목표와 [괄호] 치환 방식을 안내한다.',
+            prompt: '(없음 - 환경 세팅)',
+            toolName: 'Google Gemini',
+            toolUrl: 'https://gemini.google.com',
+            tip: '초급자 안심 팁: 프롬프트 카드의 복사 버튼을 누르고 [괄호] 안만 내 교과로 바꿔 붙여넣으면 됨',
+            deliverable: '실습 환경 준비 완료'
+          },
+          {
+            no: 2,
+            stage: '실습 1: 멀티모달 텍스트 체험',
+            minutes: 10,
+            scenario: '내 교과에서 학생들이 평소 가장 헷갈려 하는 핵심 개념을 선정해 Gemini에 일상생활 비유 설명을 요청하고 답변의 적절성을 확인한다.',
+            prompt: '[학교급/학년] 학생에게 [내 교과 핵심 개념]을 일상생활 속 친근한 비유를 들어 3줄로 쉽게 설명해 줘.',
+            toolName: 'Google Gemini',
+            toolUrl: 'https://gemini.google.com',
+            tip: '학년 수준을 구체적으로 적을수록 비유가 정확해짐',
+            deliverable: '개념 비유 텍스트'
+          },
+          {
+            no: 3,
+            stage: '실습 2: 멀티모달 이미지 체험',
+            minutes: 10,
+            scenario: 'Gemini 입력창 왼쪽 (+) 버튼으로 교과 도표, 웹 캡처 이미지 또는 스마트폰 촬영 판서 사진을 업로드한 뒤 핵심 요약과 도입 발문을 생성한다.',
+            prompt: '이 이미지의 핵심 내용을 [학교급/학년] 수준에 맞게 3가지로 요약하고, 수업 도입에서 학생들에게 던질 흥미로운 질문 2개를 만들어 줘.',
+            toolName: 'Google Gemini',
+            toolUrl: 'https://gemini.google.com',
+            tip: '별도 이미지가 없으면 교과 관련 웹 화면을 캡처해 바로 활용',
+            deliverable: '이미지 기반 도입 질문 2개'
+          },
+          {
+            no: 4,
+            stage: '실습 3: 멀티모달 음성·파일 체험 및 과제 선정',
+            minutes: 20,
+            scenario: '(음성) 입력창 오른쪽 마이크 아이콘으로 말로 아이스브레이킹 아이디어를 묻고, (파일) PDF나 웹 기사 인쇄(Ctrl+P→PDF) 파일을 올려 핵심 키워드를 추출한 뒤 오늘 연수에서 다룰 내 교과 수업 과제를 최종 확정한다.',
+            prompt: '(음성) 다음 주 [과목] [단원] 수업 시작할 때 아이들 집중을 끌 3분짜리 아이스브레이킹 아이디어 하나만 추천해 줘.\n(파일) 이 파일에서 수업 시간에 꼭 다뤄야 할 핵심 키워드 5개와 한 줄 설명을 뽑아줘.',
+            toolName: 'Google Gemini',
+            toolUrl: 'https://gemini.google.com',
+            tip: '파일이 없다면 관련 웹 기사를 Ctrl+P → PDF 저장으로 대체 가능',
+            deliverable: '내 교과 수업 과제 확정'
+          }
+        ]
+      },
+      {
+        id: '2',
+        label: '2교시',
+        time: '10:00~10:50',
+        title: 'AI와 수업설계하기',
+        summary: '성취기준 기반 아이디어 3종 · 발문 설계 · 학생 수준별 맞춤 개선',
+        tools: 'Google Gemini · Google Docs',
+        output: '01_[과목]_수업설계안 (Google Docs)',
+        color: 'from-fuchsia-600 to-purple-600',
+        docId: '1RUry2v4YJqthECGl8NvdIQKb9TwfPNJEbxDAY9rQNoQ',
+        docTitle: '2교시_실습_샘플자료_수업설계안',
+        steps: [
+          {
+            no: 5,
+            stage: '도입: 황금 프롬프트 공식 이해',
+            minutes: 5,
+            scenario: '초급 교사를 위한 프롬프트 4요소 공식(① 역할 + ② 대상·성취기준 + ③ 과업 + ④ 출력 형식)을 확인하고 1교시에 정한 수업 주제를 적용할 준비를 한다.',
+            prompt: '(공식: ① 역할 + ② 대상·성취기준 + ③ 과업 + ④ 출력 형식)',
+            toolName: 'Google Gemini',
+            toolUrl: 'https://gemini.google.com',
+            tip: '성취기준 문장을 정확히 몰라도 단원명만 적으면 충분함',
+            deliverable: '프롬프트 구조 이해'
+          },
+          {
+            no: 6,
+            stage: '실습 1: 성취기준 기반 수업 아이디어 3종 받기',
+            minutes: 15,
+            scenario: '베테랑 교사 역할을 부여해 2022 개정 교육과정 단원명·성취기준에 맞는 학생 참여형 1차시 수업 아이디어 3가지를 비교 표로 제안받는다.',
+            prompt: "너는 15년 차 [학교급] [과목] 베테랑 교사야. 2022 개정 교육과정 '[단원명 또는 성취기준]'을 바탕으로, 학생 참여형 1차시([40/45/50]분) 수업 아이디어 3가지를 비교할 수 있게 표로 제안해 줘. (도입-전개-정리 흐름과 핵심 활동 포함)",
+            toolName: 'Google Gemini',
+            toolUrl: 'https://gemini.google.com',
+            tip: '표 형태로 비교하면 도입-전개-정리 흐름 파악이 쉬움',
+            deliverable: '수업 아이디어 비교표 3종'
+          },
+          {
+            no: 7,
+            stage: '실습 2: AI 티키타카로 핵심 발문 설계',
+            minutes: 15,
+            scenario: '제안받은 3가지 중 마음에 드는 번호를 선택해 같은 대화창에서 이어서 상세 지도안과 전개 단계 핵심 발문 3가지, 예상 학생 답변, 격려 피드백을 요청한다.',
+            prompt: "[번호]번 아이디어로 상세 지도안을 짜줘. 특히 '전개' 단계에서 학생들의 사고를 확장할 교사의 핵심 발문 3가지와 예상되는 학생 답변, 그에 대한 교사의 격려 피드백을 구체적으로 작성해 줘.",
+            toolName: 'Google Gemini',
+            toolUrl: 'https://gemini.google.com',
+            tip: '새 채팅을 열지 말고 기존 대화창에서 이어가야 맥락이 유지됨',
+            deliverable: '상세 지도안 및 발문·피드백'
+          },
+          {
+            no: 8,
+            stage: '실습 3: 학생 수준별 맞춤 개선 및 Docs 내보내기',
+            minutes: 15,
+            scenario: '우리 반 학생 특성(느린 학습자, 발표 쑥스러워하는 학생, 심화 탐구 희망자)에 맞춰 기초 힌트와 심화 과제를 반영한 뒤 답변 하단 [공유 및 내보내기 → Google Docs로 내보내기]로 저장한다.',
+            prompt: '우리 반에는 [학습 속도가 느린 학생 / 발표를 쑥스러워하는 학생 / 심화 탐구를 원하는 학생]이 있어. 이 수업 설계안에 기초 학생용 도움말(힌트)과 심화 학생용 추가 탐구 과제를 각각 반영해서 최종본으로 다듬어 줘.',
+            toolName: 'Google Gemini · Docs',
+            toolUrl: 'https://gemini.google.com',
+            tip: "파일명은 '01_[과목]_수업설계안'으로 정리 권장",
+            deliverable: '01_[과목]_수업설계안 (Google Docs)'
+          }
+        ]
+      },
+      {
+        id: '3',
+        label: '3교시',
+        time: '11:00~11:50',
+        title: 'AI로 교과자료 분석하기',
+        summary: '내 교과 웹·영상·PDF 분석 · 오디오 오버뷰 · 다중 자료 비교·출처 검증',
+        tools: '제미나이 노트북(NotebookLM)',
+        output: '핵심 요약·비교표',
+        color: 'from-sky-600 to-blue-600',
+        docId: '1IjMjP8y4qp__3P3j0Pfnz267nvwEh2WCfqEjSc_WRZ8',
+        docTitle: '3교시_실습_샘플자료_교과자료분석',
+        steps: [
+          {
+            no: 9,
+            stage: '실습 1: 새 노트북 생성 및 교과 자료 수집',
+            minutes: 15,
+            scenario: "제미나이 노트북(NotebookLM)에 접속해 '[과목]_[수업주제]' 제목의 새 노트북을 만들고 웹사이트 링크(지식백과·뉴스), 교육용 YouTube 링크, 2교시 Google Docs 또는 PDF/이미지 2~3개를 소스로 추가한다.",
+            prompt: '(소스 추가: 웹 URL, YouTube URL, Google Docs, PDF)',
+            toolName: '제미나이 노트북(NotebookLM)',
+            toolUrl: 'https://notebooklm.google.com',
+            tip: '자막(CC)이 없는 유튜브 영상은 업로드가 제한될 수 있으므로 자막 있는 영상이나 기사 URL 활용',
+            deliverable: '교과 소스 2~3개 탑재 완료'
+          },
+          {
+            no: 10,
+            stage: '실습 2: 스튜디오 원클릭 요약 및 오디오 오버뷰',
+            minutes: 15,
+            scenario: "우측 스튜디오 패널에서 '브리핑 문서'와 '학습 가이드'를 원클릭으로 생성해 보고, 오디오 오버뷰(AI 라디오 방송)를 실행해 수업 도입 흥미 자료로 활용할 수 있는지 체험한다.",
+            prompt: '(스튜디오 패널: 브리핑 문서, 학습 가이드, 오디오 오버뷰 클릭)',
+            toolName: '제미나이 노트북(NotebookLM)',
+            toolUrl: 'https://notebooklm.google.com',
+            tip: '내가 올린 자료만을 근거로 답변하므로 거짓 정보(할루시네이션) 위험이 낮음',
+            deliverable: '브리핑 문서·학습 가이드·오디오'
+          },
+          {
+            no: 11,
+            stage: '실습 3: 다중 자료 비교 분석 및 출처 번호 검증',
+            minutes: 20,
+            scenario: '다중 소스 비교 프롬프트로 공통 핵심 개념·관점 차이·오해 포인트를 표로 정리하고, 답변의 [1], [2] 출처 배지를 클릭해 왼쪽 원문 근거를 대조 검증한 뒤 [메모에 저장]으로 보관한다.',
+            prompt: '내가 올린 소스들을 비교 분석해서 1) 모든 자료에서 공통으로 강조하는 핵심 개념 3가지, 2) 자료마다 관점이나 설명 방식이 다른 부분, 3) [학교급/학년] 학생들이 오해하기 쉬운 포인트를 표로 정리해 줘. 그리고 이 분석을 바탕으로 수업에 쓸 토론이나 탐구 아이디어 2가지를 도출해 줘.',
+            toolName: '제미나이 노트북(NotebookLM)',
+            toolUrl: 'https://notebooklm.google.com',
+            tip: '[1], [2] 숫자 배지를 눌러 실제 원문 문장을 반드시 확인',
+            deliverable: '다중 자료 비교표 및 토론 아이디어'
+          }
+        ]
+      },
+      {
+        id: '4',
+        label: '4교시',
+        time: '13:00~13:50',
+        title: 'AI로 학습지 만들기',
+        summary: '기초·심화 수준별 학습지 · 루브릭 및 자동 채점 형성평가 · 오류 점검',
+        tools: 'Gemini · Docs · Forms · Apps Script · Brisk Teaching',
+        output: '02_수준별학습지 · 03_형성평가',
+        color: 'from-emerald-600 to-teal-600',
+        docId: '1A4Nwde9LSpduDIVk8ziCPpg3O2OPu7sZN6Jok4XeOmw',
+        docTitle: '4교시_실습_샘플자료_수준별학습지_형성평가',
+        steps: [
+          {
+            no: 12,
+            stage: '실습 1: 기초·심화 수준별 학습지 제작 (Docs)',
+            minutes: 15,
+            scenario: '2교시 수업 설계안과 이어지는 대화에서 기초형(빈칸 채우기·선 잇기)과 심화형(사례 분석·서술형) A4 1장 분량 학습지 2종을 생성하고 Google Docs로 내보낸다.',
+            prompt: '앞선 [과목] 수업 설계안을 바탕으로, 학생들이 수업 시간에 작성할 A4 1장 분량의 학습지를 만들어 줘. [기초형: 핵심 용어 빈칸 채우기·선 잇기 중심]과 [심화형: 사례 분석·자기 생각 서술 중심] 두 버전으로 각각 작성해 줘. 상단에는 학번·이름 칸과 학습목표를 넣어줘.',
+            toolName: 'Google Gemini · Docs',
+            toolUrl: 'https://gemini.google.com',
+            tip: '생성 후 [Google Docs로 내보내기] → 파일명: 02_[과목]_수준별학습지',
+            deliverable: '02_[과목]_수준별학습지 (Google Docs)'
+          },
+          {
+            no: 13,
+            stage: '실습 2: 루브릭 및 형성평가 5문항 생성',
+            minutes: 10,
+            scenario: '성취기준에 맞춘 수행평가 채점 기준표(상·중·하 3단계, 평가 요소 3가지)와 수업 마무리용 4지 선다형 형성평가 5문항(정답·쉬운 해설 포함)을 생성한다.',
+            prompt: '이 수업의 성취기준에 맞춰 수행평가 채점 기준표(상·중·하 3단계, 평가 요소 3가지)를 표로 작성해 줘. 이어서 수업 마무리용 4지 선다형 형성평가 5문항을 만들어 줘. (문항별 정답과 학생용 쉬운 해설 포함)',
+            toolName: 'Google Gemini',
+            toolUrl: 'https://gemini.google.com',
+            tip: '문항을 먼저 확정한 뒤 아래 두 가지 폼즈 변환 방법 중 실습 진행',
+            deliverable: '루브릭 표 및 형성평가 5문항'
+          },
+          {
+            no: 14,
+            stage: '실습 3-1: 앱스 스크립트로 구글 폼즈 퀴즈 자동 생성',
+            minutes: 10,
+            scenario: 'Gemini에게 5문항을 구글 폼즈로 자동 생성하는 Apps Script 코드를 요청해 복사한 뒤, script.new 창에 붙여넣고 저장(💾) → 실행(▶) → 권한 허용 후 docs.google.com/forms에서 생성된 퀴즈를 확인한다.',
+            prompt: '방금 만든 객관식 5문항을 내 구글 설문지(Google Forms)에 자동으로 만들어 주는 구글 앱스 스크립트(Apps Script) 코드를 작성해 줘. 설문지 제목은 "[과목]_[수업주제]_형성평가"로 하고, 자동 채점(퀴즈) 모드를 켜서 각 문항당 20점, 정답, 정답/오답 해설까지 모두 자동으로 들어가게 만들어 줘. 초보자도 그대로 복사해서 실행할 수 있게 오류 없이 완성해 줘.',
+            toolName: 'Apps Script (script.new)',
+            toolUrl: 'https://script.new',
+            tip: '첫 실행 시 [권한 검토 → 본인 계정 → 고급 → 안전하지 않음(이동) → 허용] 순서 안내',
+            deliverable: '03_[과목]_형성평가 (Google Forms)'
+          },
+          {
+            no: 15,
+            stage: '실습 3-2: 브리스크티칭(Brisk Teaching)으로 퀴즈 바로 만들기',
+            minutes: 10,
+            scenario: '크롬 웹스토어에서 Brisk Teaching 확장 프로그램을 설치하고 로그인한 뒤, 학습지(Docs)나 웹 기사 화면에서 우측 하단 Brisk 아이콘(B) → [Create → Quiz] → [Google Form]·[한국어]·5문항 설정 후 [Brisk It!]을 눌러 원클릭으로 구글 폼즈 퀴즈를 만든다.',
+            prompt: '현재 보고 있는 문서(또는 웹페이지/영상)의 핵심 내용을 바탕으로 [학교급/학년] 학생 수준에 맞는 4지 선다형 형성평가 5문항을 한국어로 만들어 줘. 정답과 간단한 해설을 함께 넣어줘.',
+            toolName: 'Brisk Teaching',
+            toolUrl: 'https://www.briskteaching.com',
+            tip: '크롬 웹스토어에서 Brisk Teaching 설치 후 사용 (미리 만든 5문항을 Docs에 두고 변환도 가능)',
+            deliverable: '03_[과목]_형성평가 (원클릭 생성)'
+          },
+          {
+            no: 16,
+            stage: '실습 4: 출제 검토 위원 관점 오류 교차 점검',
+            minutes: 5,
+            scenario: '생성된 5문항에 대해 복수 정답 소지, 학년 수준 대비 과도한 어휘 난이도, 사실관계 및 교과 개념 오류 여부를 AI와 교사가 함께 최종 교차 검증한다.',
+            prompt: '방금 만든 형성평가 5문항을 깐깐한 출제 검토 위원 입장에서 점검해 줘. 1) 복수 정답 소지가 있는 문항, 2) [학교급/학년] 수준에 비해 어휘가 너무 어려운 부분, 3) 사실관계나 교과 개념 오류가 있는 부분을 찾아 수정안을 제시해 줘.',
+            toolName: 'Google Forms · Gemini',
+            toolUrl: 'https://docs.google.com/forms',
+            tip: '교사의 교과 전문성으로 최종 수정하는 단계가 가장 중요함',
+            deliverable: '검증 완료된 형성평가 문항'
+          }
+        ]
+      },
+      {
+        id: '5',
+        label: '5교시',
+        time: '14:00~14:50',
+        title: 'AI로 시각자료 만들기',
+        summary: '개념 삽화·도식 생성 · Gemini Canvas 카드형 웹대시보드 초안 · 전달력 점검',
+        tools: 'Google Gemini · Gemini Canvas',
+        output: '삽화 · 웹대시보드 초안',
+        color: 'from-orange-500 to-rose-600',
+        docId: '13QMuvN4AGboguhgrnT4ekniBoYt4cIfBeP-sZ_1vZLo',
+        docTitle: '5교시_실습_샘플자료_시각자료_캔버스초안',
+        steps: [
+          {
+            no: 17,
+            stage: '실습 1: 개념 설명용 교육 일러스트·도식 생성',
+            minutes: 15,
+            scenario: '수업 핵심 개념을 학생이 직관적으로 이해할 수 있는 플랫 벡터 스타일 교육용 일러스트를 생성한다. 한글 깨짐 방지를 위해 이미지 내 글자·숫자 제외를 명시한다.',
+            prompt: '[내 수업의 핵심 개념 또는 상황]을 [학교급/학년] 학생이 한눈에 이해할 수 있는 교육용 일러스트(또는 도식)로 그려줘. 따뜻하고 깔끔한 플랫 벡터 스타일로, 이미지 안에 글자나 숫자는 절대 넣지 마.',
+            toolName: 'Google Gemini',
+            toolUrl: 'https://gemini.google.com',
+            tip: '이미지 내 텍스트 삽입 시 한글이 깨지므로 반드시 글자·숫자 제외 요청',
+            deliverable: '개념 삽화/도식 이미지'
+          },
+          {
+            no: 18,
+            stage: '실습 2: Gemini Canvas 카드형 웹대시보드 초안 제작',
+            minutes: 20,
+            scenario: "Gemini 입력창 하단 [Canvas] 버튼을 활성화한 뒤, 핵심 개념 3가지를 클릭 시 펼쳐지는 '카드형 인포그래픽' 수업 웹대시보드 초안을 코딩 없이 생성한다.",
+            prompt: "지금부터 [학교급/학년] [과목] '[수업 주제]' 수업을 위한 '맞춤형 수업 웹대시보드'를 만들어 줘. 1단계로 오늘 배울 핵심 개념 3가지를 학생들이 한눈에 볼 수 있는 '카드형 인포그래픽'으로 구성해 줘. 각 카드를 클릭하면 쉬운 예시나 상세 설명이 펼쳐지도록 만들고, 교실 대형 화면에서도 잘 보이게 깔끔하고 밝은 디자인(큰 글씨, 직관적인 아이콘)으로 제작해 줘.",
+            toolName: 'Gemini Canvas',
+            toolUrl: 'https://gemini.google.com',
+            tip: '반드시 입력창 하단 [Canvas] 버튼을 켠 상태에서 프롬프트 입력',
+            deliverable: '카드형 웹대시보드 초안'
+          },
+          {
+            no: 19,
+            stage: '실습 3: 교실 가독성 및 전달력 점검·수정',
+            minutes: 15,
+            scenario: '교실 대형 화면과 맨 뒷자리 학생 시야를 기준으로 글자 크기, 배경-글자 색상 대비, 학생 눈높이 어휘 표현을 점검하고 Canvas 대화로 즉시 수정한다.',
+            prompt: '전체 글자 크기를 조금 더 키우고 카드 배경과 글자 색상의 대비를 높여줘. 그리고 2번 카드의 설명을 [학교급/학년] 눈높이에 맞게 더 쉬운 표현으로 고쳐줘.',
+            toolName: 'Gemini Canvas',
+            toolUrl: 'https://gemini.google.com',
+            tip: '6교시 고도화를 위해 이 Canvas 대화창을 닫지 말고 그대로 유지',
+            deliverable: '가독성 개선 웹대시보드 초안'
+          }
+        ]
+      },
+      {
+        id: '6',
+        label: '6교시',
+        time: '15:00~15:50',
+        title: 'AI 수업 스튜디오',
+        summary: '도입-전개-정리 탭·슬라이드 확장 · 학습지·형성평가·타이머·QR 통합',
+        tools: 'Gemini Canvas',
+        output: '04_[과목]_수업웹대시보드',
+        color: 'from-rose-600 to-pink-600',
+        docId: '1YvYh6g6bNz5LZcx1ES7YecF4Y5fn1k5K-P-snKs_5FY',
+        docTitle: '6교시_실습_샘플자료_수업웹대시보드',
+        steps: [
+          {
+            no: 20,
+            stage: '실습 1: 도입-전개-정리 4단 탭·슬라이드 구조 확장',
+            minutes: 20,
+            scenario: '5교시에 만든 Canvas 대화창에서 이어서 1차시 수업 흐름(① 도입, ② 전개, ③ 모둠활동, ④ 정리·형성평가) 4개 탭 메뉴와 하단 이전/다음 슬라이드 화살표 버튼을 추가한다.',
+            prompt: '방금 만든 웹대시보드를 실제 1차시([40/45/50]분) 수업에서 슬라이드처럼 넘겨가며 쓸 수 있게 확장해 줘. 상단에 [① 도입(학습목표·흥미질문) / ② 전개(핵심개념 인포그래픽 카드) / ③ 모둠활동(타이머 포함) / ④ 정리·형성평가] 4개의 탭 메뉴를 만들고, 화면 하단에 이전/다음 화살표 버튼을 넣어 슬라이드처럼 이동할 수 있게 구성해 줘.',
+            toolName: 'Gemini Canvas',
+            toolUrl: 'https://gemini.google.com',
+            tip: '5교시 Canvas 대화창에서 연속 지시하면 기존 디자인을 유지하며 확장됨',
+            deliverable: '4단계 수업 흐름 웹대시보드'
+          },
+          {
+            no: 21,
+            stage: '실습 2: 학습지·형성평가·타이머·QR·다크모드 통합',
+            minutes: 20,
+            scenario: '모둠활동 탭에 4교시 학습지(Docs) 버튼과 10분 타이머를, 정리 탭에 형성평가(Forms) 버튼과 태블릿용 QR코드 영역을 넣고, 우측 상단 라이트/다크 모드 및 하단 제작자 문구를 통합한다.',
+            prompt: "이 웹대시보드에 아래 수업 자료들을 통합해 줘.\n1) '③ 모둠활동' 탭에 기초형·심화형 학습지 열기 버튼([4교시 Docs 링크 붙여넣기])과 수업 중 바로 켤 수 있는 10분 활동 타이머(시작·일시정지·초기화)를 넣어줘.\n2) '④ 정리·형성평가' 탭에 형성평가 바로가기 버튼([4교시 Forms 링크 붙여넣기])과 학생들이 태블릿으로 스캔할 수 있는 QR코드 영역을 추가해 줘.\n3) 화면 우측 상단에 '라이트/다크 모드 전환' 버튼과 하단에 '제작: [학교명/선생님 성함]' 문구를 깔끔하게 넣어줘.",
+            toolName: 'Gemini Canvas',
+            toolUrl: 'https://gemini.google.com',
+            tip: '4교시에서 만든 실제 Docs와 Forms 공유 링크를 괄호 안에 붙여넣기',
+            deliverable: '통합형 수업 웹대시보드'
+          },
+          {
+            no: 22,
+            stage: '정리: 공유 링크 복사 및 .html 파일 저장 테스트',
+            minutes: 10,
+            scenario: "완성된 Canvas 우측 상단 [공유] 링크를 복사하거나 HTML 코드를 복사해 '04_[과목]_수업웹대시보드.html' 파일로 저장한 뒤, 브라우저에서 모든 버튼·타이머·QR이 정상 작동하는지 테스트한다.",
+            prompt: '(버튼 클릭, 타이머 시작/초기화, QR 스캔, 라이트/다크 모드 작동 테스트)',
+            toolName: 'Gemini Canvas',
+            toolUrl: 'https://gemini.google.com',
+            tip: '.html 파일로 저장해 두면 오프라인/교실 PC에서도 바로 실행 가능',
+            deliverable: '04_[과목]_수업웹대시보드'
+          }
+        ]
+      },
+      {
+        id: '7',
+        label: '7교시',
+        time: '16:00~16:50',
+        title: 'AI 수업 챌린지',
+        summary: '개인별 4종 수업자료 패키지 완성 · 3대 윤리 자가 검증 · 타 교과 사례 공유',
+        tools: 'Google Drive · 연수 교재 윤리 체크리스트',
+        output: '수업자료 패키지 (4종)',
+        color: 'from-teal-600 to-cyan-600',
+        docId: '1AgRqGb1mbf6V-fUPoqdsN9YDcVFRKiKFXbfB2drgiSc',
+        docTitle: '7교시_실습_샘플자료_수업패키지_윤리점검',
+        steps: [
+          {
+            no: 23,
+            stage: '실습 1: Google Drive 4종 수업자료 패키지 폴더 정리',
+            minutes: 20,
+            scenario: "Google Drive에 '[학교급_과목_성명_수업주제]' 폴더를 생성하고 오늘 만든 4종 산출물(01_수업설계안, 02_수준별학습지, 03_형성평가, 04_수업웹대시보드)을 한 폴더에 모아 링크 공유(뷰어)로 설정한다.",
+            prompt: '(폴더명: [학교급_과목_성명_수업주제] / 포함 파일: 01~04 산출물)',
+            toolName: 'Google Drive',
+            toolUrl: 'https://drive.google.com',
+            tip: "링크 공유 설정 시 '링크가 있는 모든 사용자 - 뷰어' 확인",
+            deliverable: '수업자료 패키지 폴더 (4종)'
+          },
+          {
+            no: 24,
+            stage: '실습 2: 3대 AI 안전·윤리 자가 검증',
+            minutes: 15,
+            scenario: '교실 적용 전 필수 3대 검증 기준(① 학생 개인정보·민감정보 미포함, ② 외부 기사·영상·교과서 출처 표기 및 AI 이미지 수업 목적 내 활용, ③ 개념·통계·정답 원문 대조 사실관계 검증)을 항목별로 점검한다.',
+            prompt: '(자가 점검: ① 개인정보 보호 ② 저작권 준수 ③ 사실관계·할루시네이션 검증)',
+            toolName: '연수 교재 윤리 체크리스트',
+            toolUrl: 'https://koreateacher7979.github.io/AIclass_6time/',
+            tip: '교재 내 [수업 패키지 & AI 윤리] 탭의 인터랙티브 체크리스트 활용 가능',
+            deliverable: '3대 윤리 검증 100% 완료'
+          },
+          {
+            no: 25,
+            stage: '정리: 타 교과 사례 공유 및 성찰 나눔',
+            minutes: 15,
+            scenario: '동료 교사들과 패키지 링크를 공유하고 "AI 활용 전후를 비교해 가장 달라진 점과, 내일 당장 교실에 적용해 보고 싶은 기능 한 가지는 무엇인가요?" 질문에 답하며 연수를 마무리한다.',
+            prompt: 'AI 활용 전후를 비교해 가장 달라진 점과, 내일 당장 교실에 적용해 보고 싶은 기능 한 가지는 무엇인가요?',
+            toolName: 'Google Drive · 연수 교재',
+            toolUrl: 'https://koreateacher7979.github.io/AIclass_6time/',
+            tip: '타 교과의 아이디어와 웹대시보드 구성을 서로 벤치마킹하도록 격려',
+            deliverable: '사례 공유 및 연수 마무리'
+          }
+        ]
+      }
+    ];
+
+    let activeTab = 'roadmap';
+    let completedSteps = JSON.parse(localStorage.getItem('ai_training_completed_steps') || '{}');
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatPrompt(text) {
+      return escapeHtml(text).replace(/\[([^\]]+)\]/g, '<span class="placeholder-tag">[$1]</span>');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-4');
+      t.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-4');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2000);
+    }
+
+    function copyPrompt(encoded) {
+      const txt = decodeURIComponent(encoded);
+      navigator.clipboard.writeText(txt).then(() => {
+        showToast('📋 프롬프트가 복사되었습니다! [괄호]만 바꿔 쓰세요.');
+      });
+    }
+
+    function toggleStep(no) {
+      completedSteps[no] = !completedSteps[no];
+      localStorage.setItem('ai_training_completed_steps', JSON.stringify(completedSteps));
+      updateProgress();
+      renderMain();
+    }
+
+    function resetProgress() {
+      completedSteps = {};
+      localStorage.removeItem('ai_training_completed_steps');
+      updateProgress();
+      renderMain();
+      showToast('🔄 진행 체크가 초기화되었습니다.');
+    }
+
+    function updateProgress() {
+      const done = SESSIONS.flatMap(s => s.steps).filter(st => completedSteps[st.no]).length;
+      const pct = Math.round((done / 25) * 100);
+      document.getElementById('progress-text').textContent = `${done} / 25 (${pct}%)`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    function renderNav() {
+      const nav = document.getElementById('tab-nav');
+      const items = [
+        { id: 'roadmap', label: '🗺️ 전체 로드맵 (7차시)' },
+        ...SESSIONS.map(s => ({ id: s.id, label: `${s.label} · ${s.title}` }))
+      ];
+      nav.innerHTML = items.map(item => {
+        const active = activeTab === item.id;
+        return `
+          <button onclick="selectTab('${item.id}')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+              active
+                ? 'bg-violet-600 text-white shadow-sm'
+                : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-violet-50 dark:hover:bg-slate-700'
+            }">
+            ${item.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectTab(id) {
+      activeTab = id;
+      renderNav();
+      renderMain();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function docLinksHtml(docId, compact = false) {
+      const editUrl = `https://docs.google.com/document/d/${docId}/edit`;
+      const docxUrl = `https://docs.google.com/document/d/${docId}/export?format=docx`;
+      const pdfUrl = `https://docs.google.com/document/d/${docId}/export?format=pdf`;
+      if (compact) {
+        return `
+          <div class="flex flex-wrap gap-1.5">
+            <a href="${editUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:underline">Docs 열기</a>
+            <a href="${docxUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-bold hover:underline">DOCX ↓</a>
+            <a href="${pdfUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 text-xs font-bold hover:underline">PDF ↓</a>
+          </div>
+        `;
+      }
+      return `
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="${editUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-white/95 text-slate-900 text-xs sm:text-sm font-bold shadow hover:bg-white transition">📄 샘플자료 Docs 열기 ↗</a>
+          <a href="${docxUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow transition">⬇️ DOCX 다운로드</a>
+          <a href="${pdfUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs sm:text-sm font-bold shadow transition">⬇️ PDF 다운로드</a>
+        </div>
+      `;
+    }
+
+    function renderMain() {
+      const container = document.getElementById('main-view');
+
+      if (activeTab === 'roadmap') {
+        container.innerHTML = `
+          <div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 sm:p-6 shadow-sm overflow-x-auto">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <h2 class="text-xl font-extrabold">🗺️ 7차시 전체 실습 시나리오 요약 로드맵</h2>
+              <span class="text-xs text-slate-500 dark:text-slate-400">차시 이름을 클릭하면 세부 시나리오로 이동합니다.</span>
+            </div>
+            <table class="w-full text-left border-collapse min-w-[820px] text-sm">
+              <thead>
+                <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                  <th class="py-3 px-4 rounded-l-xl font-bold">차시 / 시간</th>
+                  <th class="py-3 px-4 font-bold">주제</th>
+                  <th class="py-3 px-4 font-bold">주요 활동 내용</th>
+                  <th class="py-3 px-4 font-bold">핵심 도구</th>
+                  <th class="py-3 px-4 font-bold">완성 산출물</th>
+                  <th class="py-3 px-4 rounded-r-xl font-bold">실습 샘플자료</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                ${SESSIONS.map(s => `
+                  <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+                    <td class="py-3.5 px-4 whitespace-nowrap">
+                      <button onclick="selectTab('${s.id}')" class="font-extrabold text-violet-600 dark:text-violet-400 hover:underline">${s.label}</button>
+                      <div class="text-xs text-slate-400">${s.time} (50분)</div>
+                    </td>
+                    <td class="py-3.5 px-4 font-bold whitespace-nowrap">${s.title}</td>
+                    <td class="py-3.5 px-4 text-slate-600 dark:text-slate-300">${s.summary}</td>
+                    <td class="py-3.5 px-4 text-xs font-bold text-slate-500 dark:text-slate-400">${s.tools}</td>
+                    <td class="py-3.5 px-4 font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">${s.output}</td>
+                    <td class="py-3.5 px-4 whitespace-nowrap">${docLinksHtml(s.docId, true)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+        return;
+      }
+
+      const s = SESSIONS.find(item => item.id === activeTab);
+      const idx = SESSIONS.findIndex(item => item.id === activeTab);
+      const prevId = idx > 0 ? SESSIONS[idx - 1].id : 'roadmap';
+      const nextId = idx < SESSIONS.length - 1 ? SESSIONS[idx + 1].id : null;
+
+      container.innerHTML = `
+        <!-- 차시 헤더 배너 -->
+        <div class="rounded-3xl bg-gradient-to-r ${s.color} text-white p-6 sm:p-8 shadow-lg mb-6">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="space-y-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-xs font-bold">
+                <span>${s.label}</span>
+                <span>•</span>
+                <span>${s.time} (50분)</span>
+                <span>•</span>
+                <span>산출물: ${s.output}</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold">${s.title}</h2>
+              <p class="text-sm sm:text-base text-white/90">${s.summary}</p>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white/80 mb-1.5">📦 ${s.docTitle}</div>
+              ${docLinksHtml(s.docId, false)}
+            </div>
+          </div>
+        </div>
+
+        <!-- 단계별 시나리오 카드 목록 -->
+        <div class="space-y-4">
+          ${s.steps.map(st => {
+            const checked = !!completedSteps[st.no];
+            const encodedPrompt = encodeURIComponent(st.prompt);
+            const showCopy = !st.prompt.startsWith('(');
+            return `
+              <article class="rounded-3xl bg-white dark:bg-slate-900 border-2 ${checked ? 'border-emerald-400 dark:border-emerald-700' : 'border-slate-200 dark:border-slate-800'} p-5 sm:p-6 shadow-sm transition">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="toggleStep(${st.no})"
+                      class="w-7 h-7 rounded-lg flex items-center justify-center text-sm font-bold border-2 transition ${
+                        checked
+                          ? 'bg-emerald-500 border-emerald-500 text-white'
+                          : 'bg-slate-50 dark:bg-slate-800 border-slate-300 dark:border-slate-600 text-transparent hover:border-violet-500'
+                      }" title="완료 체크">✓</button>
+                    <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-violet-100 dark:bg-violet-900/60 text-violet-700 dark:text-violet-300">STEP ${st.no}</span>
+                    <h3 class="text-lg font-extrabold ${checked ? 'line-through text-slate-400' : ''}">${st.stage}</h3>
+                  </div>
+                  <div class="flex items-center gap-2 text-xs font-bold">
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">⏱️ ${st.minutes}분</span>
+                    <a href="${st.toolUrl}" target="_blank" rel="noopener noreferrer"
+                       class="px-2.5 py-1 rounded-lg bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 hover:underline">
+                      🔗 ${st.toolName} ↗
+                    </a>
+                  </div>
+                </div>
+
+                <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed mb-4">
+                  ${escapeHtml(st.scenario)}
+                </p>
+
+                <div class="rounded-2xl bg-violet-50/70 dark:bg-slate-800/80 border border-violet-100 dark:border-slate-700 p-4 mb-4">
+                  <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-extrabold text-violet-700 dark:text-violet-300">💬 활용 프롬프트 / 지시문</span>
+                    ${showCopy ? `
+                      <button onclick="copyPrompt('${encodedPrompt}')"
+                              class="px-3 py-1 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold transition active:scale-95">
+                        📋 프롬프트 복사
+                      </button>
+                    ` : ''}
+                  </div>
+                  <div class="text-sm leading-relaxed whitespace-pre-line text-slate-700 dark:text-slate-200">${formatPrompt(st.prompt)}</div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                  <div class="text-amber-700 dark:text-amber-300 font-medium">💡 <strong>강사 팁:</strong> ${escapeHtml(st.tip)}</div>
+                  <div class="px-3 py-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 font-bold">🎯 산출물: ${escapeHtml(st.deliverable)}</div>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+
+        <!-- 이전/다음 차시 이동 -->
+        <div class="flex items-center justify-between pt-4">
+          <button onclick="selectTab('${prevId}')" class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            ← ${prevId === 'roadmap' ? '전체 로드맵' : `${prevId}교시`}
+          </button>
+          ${nextId ? `
+            <button onclick="selectTab('${nextId}')" class="px-4 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-sm font-bold shadow transition">
+              ${nextId}교시로 이동 →
+            </button>
+          ` : `
+            <button onclick="selectTab('roadmap')" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow transition">
+              🎉 전체 로드맵으로 돌아가기
+            </button>
+          `}
+        </div>
+      `;
+    }
+
+    // 10분 실습 타이머
+    let timerSeconds = 600;
+    let timerInterval = null;
+    function renderTimer() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${m}:${s}`;
+    }
+    function toggleTimer() {
+      const btn = document.getElementById('timer-btn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = '시작';
+      } else {
+        btn.textContent = '일시정지';
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            renderTimer();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = '완료';
+            showToast('⏰ 실습 시간 10분이 종료되었습니다!');
+          }
+        }, 1000);
+      }
+    }
+    function resetTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerSeconds = 600;
+      document.getElementById('timer-btn').textContent = '시작';
+      renderTimer();
+    }
+
+    // 다크모드
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      localStorage.setItem('ai_dashboard_theme', isDark ? 'dark' : 'light');
+      document.getElementById('theme-btn').textContent = isDark ? '☀️ 라이트모드' : '🌙 다크모드';
+    }
+    if (localStorage.getItem('ai_dashboard_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.getElementById('theme-btn').textContent = '☀️ 라이트모드';
+    }
+
+    // 초기화
+    renderNav();
+    updateProgress();
+    renderMain();
+  </script>
+</body>
+</html>
